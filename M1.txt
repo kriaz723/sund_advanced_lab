@@ -1,0 +1,45 @@
+########## NAME
+M1
+
+########## METADATA
+time_unit = m
+
+########## MACROS
+
+########## STATES
+ddt_R = r2+r3-r1
+ddt_Rp = r1-r2-r3
+ddt_S = r4-r5
+ddt_Sp = r5-r4
+
+R(0) = 1
+Rp(0) = 0
+S(0) = 1
+Sp(0) = 0
+
+########## PARAMETERS
+k1 = 1
+k2 = 0.0001
+kfeed = 1000000
+k4 = 1
+k5 = 0.001
+
+########## VARIABLES
+r1 = R*A*k1
+r2 = Rp*k2
+r3 = Rp*Sp*kfeed
+r4 = Sp*k4
+r5 = S*Rp*k5
+
+########## FUNCTIONS
+
+########## EVENTS
+
+########## OUTPUTS
+
+########## INPUTS
+A = A @ 0
+
+########## FEATURES
+Rp = Rp
+R = R

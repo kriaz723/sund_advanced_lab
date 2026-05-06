@@ -1,0 +1,74 @@
+########## NAME
+mPBPK_kidney_v1
+
+########## METADATA
+time_unit = d
+
+########## MACROS
+
+########## STATES
+d/dt(Plasma) = (r2 + r3 - r4 - r5 - r9 - r13)/Vp   // pM/d
+d/dt(Tight)  = (r4 - r6)/V1                        // pM/d
+d/dt(Leaky)  = (r5 - r7)/V2                        // pM/d
+d/dt(Kidney) = (r9 - r10 - r12)/Vk                 // pM/d
+d/dt(Lymph)  = (-r3 + r6 + r7 + r10)/VL           // pM/d
+d/dt(Depot)  = -r1                                 // pmol/kg/d
+d/dt(Urine)  = r12                                 // pmol/kg/d
+
+Plasma(0) = 0
+Tight(0)  = 0
+Leaky(0)  = 0
+Kidney(0) = 0
+Lymph(0)  = 0
+Depot(0)  = 0
+Urine(0)  = 0
+
+########## PARAMETERS
+F = 1
+ka = 0.13
+Vp = 0.0532     // L/kg
+V1 = 0.1        // L/kg
+V2 = 0.062        // L/kg
+Vk = 0.0075       // L/kg
+VL = 0.037       // L/kg
+
+L1 = 0.01       // L/d/kg
+L2 = 0.028       // L/d/kg
+Lk = 0.003       // L/d/kg
+
+RC1 = 0.95
+RC2 = 0.44
+RCk = 0.44
+RCL = 0.2
+
+CL_NR = 0.0057   // L/d/kg
+CL_R = 0.0001    // L/d/kg
+MW = 146600
+
+########## VARIABLES
+r1  = ka*Depot
+r2  = F*ka*Depot
+r3  = (L1 + L2 + Lk)*Lymph
+r4  = L1*(1-RC1)*Plasma
+r5  = L2*(1-RC2)*Plasma
+r6  = L1*(1-RCL)*Tight
+r7  = L2*(1-RCL)*Leaky
+r9  = Lk*(1-RCk)*Plasma
+r10 = Lk*(1-RCL)*Kidney
+r12 = CL_R*Kidney
+r13 = CL_NR*Plasma
+
+########## FUNCTIONS
+
+########## EVENTS
+IV_dose = IV > 0, Plasma, Plasma + IV*1e6/(MW*Vp)   // IV in ug/kg
+SC_dose = SC > 0, Depot, Depot + SC*1e6/(MW)        // SC in ug/kg 
+
+########## OUTPUTS
+
+########## INPUTS
+IV = IV_in @ 0
+SC = SC_in @ 0
+
+########## FEATURES
+PK_sim = (Plasma*MW)/1e6

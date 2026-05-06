@@ -1,0 +1,47 @@
+########## NAME
+M2_inhib
+
+########## METADATA
+time_unit = m
+
+########## MACROS
+
+########## STATES
+ddt_R = r2-r1
+ddt_Rp = r1-r2
+ddt_S = r4-r5
+ddt_Sp = r5-r4
+ddt_A = -r3
+
+R(0) = 1
+Rp(0) = 0
+S(0) = 1
+Sp(0) = 0
+A(0) = 0
+
+########## PARAMETERS
+k1 = 5
+k2 = 20
+kfeed = 10
+k4 = 15
+k5 = 30
+
+########## VARIABLES
+r1 = R*A*k1
+r2 = Rp*k2
+r3 = kfeed*A*Sp*(1/inhibitor)
+r4 = Sp*k4
+r5 = S*Rp*k5
+
+########## FUNCTIONS
+
+########## EVENTS
+
+########## OUTPUTS
+
+########## INPUTS
+inhibitor = inhibitor @ 1
+
+########## FEATURES
+Rp = Rp
+R = R
